@@ -12,8 +12,8 @@
   // Edit the strings below to change the boot log
 
   var LINES = [
-    { t: 'PHEONIX BIOS 4.0 Release 6.0', c: 'big', d: 120 },
-    { t: 'Copyright (C) 1994-1996 Pheonix Technologies Ltd.', d: 70 },
+    { t: 'PHOENIX BIOS 4.0 Release 6.0', c: 'big', d: 120 },
+    { t: 'Copyright (C) 1994-1996 Phoenix Technologies Ltd.', d: 70 },
     { t: '', d: 40 },
     { t: 'CPU : 486DX2 66MHz   Math Coprocessor : Present', d: 90 },
     { t: 'Memory Test : 65536K OK', d: 160 },
