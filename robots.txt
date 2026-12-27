@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://indelibleedifice.github.io/Dean/sitemap.xml

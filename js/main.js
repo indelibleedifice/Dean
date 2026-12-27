@@ -68,7 +68,7 @@
 
   var rot = document.getElementById('rot');
   if (rot) {
-    var phrases = ['Android developer.', 'backend developer.', 'security work.'];
+    var phrases = ['Android developer.', 'security work.'];
     var idx = 0;
     setInterval(function () {
       if (document.hidden) return;
