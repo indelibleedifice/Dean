@@ -162,6 +162,17 @@
     ctx.fill();
 
     if (!reflection) {
+      ctx.strokeStyle = 'rgba(255,246,232,.86)';
+      ctx.lineWidth = 0.009;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-0.050, -0.912);
+      ctx.lineTo(-0.014, -0.900);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(0.014, -0.900);
+      ctx.lineTo(0.050, -0.912);
+      ctx.stroke();
       var swing = stride * 0.3;
       ctx.strokeStyle = w.ink;
       ctx.lineCap = 'round';
