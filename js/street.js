@@ -140,28 +140,70 @@
 
     var sway = Math.sin(w.phase * 2) * 0.028;
     ctx.fillStyle = reflection ? '#020507' : w.ink;
+
+    // Duster coat: crisp shoulders, popped collar points, flared hem
     ctx.beginPath();
-    ctx.moveTo(-0.135, -0.83);
-    ctx.quadraticCurveTo(-0.17, -0.62, -0.225 - sway, -0.2);
-    ctx.quadraticCurveTo(-0.1, -0.145, 0.02, -0.165);
-    ctx.quadraticCurveTo(0.12, -0.14, 0.235 - sway, -0.19);
-    ctx.quadraticCurveTo(0.17, -0.62, 0.135, -0.83);
-    ctx.quadraticCurveTo(0, -0.88, -0.135, -0.83);
+    ctx.moveTo(-0.145, -0.795);
+    ctx.lineTo(-0.095, -0.865);
+    ctx.lineTo(-0.045, -0.800);
+    ctx.quadraticCurveTo(0, -0.782, 0.045, -0.800);
+    ctx.lineTo(0.095, -0.865);
+    ctx.lineTo(0.145, -0.795);
+    ctx.quadraticCurveTo(0.180, -0.600, 0.225 - sway, -0.210);
+    ctx.lineTo(0.180, -0.165);
+    ctx.lineTo(0.020, -0.150);
+    ctx.lineTo(-0.160, -0.170);
+    ctx.lineTo(-0.225 - sway, -0.205);
+    ctx.quadraticCurveTo(-0.180, -0.600, -0.145, -0.795);
+    ctx.closePath();
     ctx.fill();
 
+    // Lapels and front seam
+    ctx.strokeStyle = rgba(w.rim, 0.42);
+    ctx.lineWidth = 0.012;
+    ctx.lineJoin = 'miter';
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-0.095, -0.865);
+    ctx.lineTo(-0.024, -0.625);
+    ctx.lineTo(0.0, -0.555);
+    ctx.lineTo(0.024, -0.625);
+    ctx.lineTo(0.095, -0.865);
+    ctx.stroke();
+    ctx.strokeStyle = rgba(w.rim, 0.28);
+    ctx.lineWidth = 0.008;
+    ctx.beginPath();
+    ctx.moveTo(0.0, -0.555);
+    ctx.lineTo(0.020 - sway * 0.5, -0.170);
+    ctx.stroke();
+
+    // Head
+    ctx.fillStyle = reflection ? '#020507' : w.ink;
     ctx.beginPath();
     ctx.arc(0.005, -0.915, 0.072, 0, Math.PI * 2);
     ctx.fill();
+
+    // Brim: flatter with crisp upturned tips
     ctx.beginPath();
-    ctx.ellipse(0.005, -0.955, 0.135, 0.028, 0, 0, Math.PI * 2);
+    ctx.moveTo(-0.160, -0.952);
+    ctx.quadraticCurveTo(-0.085, -0.970, 0.005, -0.962);
+    ctx.quadraticCurveTo(0.095, -0.970, 0.170, -0.952);
+    ctx.quadraticCurveTo(0.105, -0.922, 0.005, -0.925);
+    ctx.quadraticCurveTo(-0.095, -0.922, -0.160, -0.952);
+    ctx.closePath();
     ctx.fill();
+
+    // Crown: tapered trapezoid with flat top and sharp sides
     ctx.beginPath();
-    ctx.moveTo(-0.075, -0.955);
-    ctx.quadraticCurveTo(-0.065, -1.03, 0, -1.035);
-    ctx.quadraticCurveTo(0.065, -1.03, 0.075, -0.955);
+    ctx.moveTo(-0.078, -0.950);
+    ctx.lineTo(-0.058, -1.015);
+    ctx.quadraticCurveTo(0.0, -1.032, 0.058, -1.015);
+    ctx.lineTo(0.078, -0.950);
+    ctx.closePath();
     ctx.fill();
 
     if (!reflection) {
+      // Eyes
       ctx.strokeStyle = 'rgba(255,246,232,.86)';
       ctx.lineWidth = 0.009;
       ctx.lineCap = 'round';
@@ -173,6 +215,16 @@
       ctx.moveTo(0.014, -0.900);
       ctx.lineTo(0.050, -0.912);
       ctx.stroke();
+
+      // Hat band
+      ctx.strokeStyle = rgba(w.rim, 0.38);
+      ctx.lineWidth = 0.008;
+      ctx.beginPath();
+      ctx.moveTo(-0.076, -0.952);
+      ctx.lineTo(0.076, -0.952);
+      ctx.stroke();
+
+      // Legs
       var swing = stride * 0.3;
       ctx.strokeStyle = w.ink;
       ctx.lineCap = 'round';
@@ -184,16 +236,13 @@
         ctx.lineTo((i === 0 ? -0.07 : 0.07) + Math.sin(a) * 0.24, -0.25 + Math.cos(a) * 0.25);
         ctx.stroke();
       }
+
+      // Right coat edge highlight
       ctx.strokeStyle = rgba(w.rim, 0.42);
       ctx.lineWidth = 0.012;
       ctx.beginPath();
-      ctx.moveTo(0.132, -0.83);
-      ctx.quadraticCurveTo(0.17, -0.6, 0.225 - sway, -0.2);
-      ctx.stroke();
-      ctx.lineWidth = 0.008;
-      ctx.beginPath();
-      ctx.moveTo(-0.1, -0.952);
-      ctx.lineTo(0.11, -0.952);
+      ctx.moveTo(0.145, -0.795);
+      ctx.quadraticCurveTo(0.180, -0.600, 0.225 - sway, -0.210);
       ctx.stroke();
     }
     ctx.restore();
