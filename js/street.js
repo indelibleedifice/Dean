@@ -134,6 +134,10 @@
     var stride = Math.sin(w.phase);
     var bob = Math.abs(Math.cos(w.phase)) * 0.012;
     ctx.save();
+    if (!reflection) {
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over';
+    }
     ctx.translate(w.x + (reflection ? Math.sin(t * 1.7 + w.seed) * 5 : 0), w.baseY);
     ctx.scale(w.dir * S, reflection ? -S * 0.52 : S);
     ctx.translate(0, reflection ? 0 : bob);
@@ -141,13 +145,25 @@
     var sway = Math.sin(w.phase * 2) * 0.028;
     ctx.fillStyle = reflection ? '#020507' : w.ink;
 
-    // Duster coat: crisp shoulders, popped collar points, flared hem
+    // Collar: two triangles layered behind the duster and head
+    ctx.beginPath();
+    ctx.moveTo(-0.155, -0.790);
+    ctx.lineTo(-0.105, -0.910);
+    ctx.lineTo(-0.030, -0.800);
+    ctx.closePath();
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(0.155, -0.790);
+    ctx.lineTo(0.105, -0.910);
+    ctx.lineTo(0.030, -0.800);
+    ctx.closePath();
+    ctx.fill();
+
+    // Solid duster coat: crisp shoulders, flared hem
     ctx.beginPath();
     ctx.moveTo(-0.145, -0.795);
-    ctx.lineTo(-0.095, -0.865);
-    ctx.lineTo(-0.045, -0.800);
-    ctx.quadraticCurveTo(0, -0.782, 0.045, -0.800);
-    ctx.lineTo(0.095, -0.865);
+    ctx.lineTo(-0.060, -0.815);
+    ctx.lineTo(0.060, -0.815);
     ctx.lineTo(0.145, -0.795);
     ctx.quadraticCurveTo(0.180, -0.600, 0.225 - sway, -0.210);
     ctx.lineTo(0.180, -0.165);
@@ -158,27 +174,7 @@
     ctx.closePath();
     ctx.fill();
 
-    // Lapels and front seam
-    ctx.strokeStyle = rgba(w.rim, 0.42);
-    ctx.lineWidth = 0.012;
-    ctx.lineJoin = 'miter';
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(-0.095, -0.865);
-    ctx.lineTo(-0.024, -0.625);
-    ctx.lineTo(0.0, -0.555);
-    ctx.lineTo(0.024, -0.625);
-    ctx.lineTo(0.095, -0.865);
-    ctx.stroke();
-    ctx.strokeStyle = rgba(w.rim, 0.28);
-    ctx.lineWidth = 0.008;
-    ctx.beginPath();
-    ctx.moveTo(0.0, -0.555);
-    ctx.lineTo(0.020 - sway * 0.5, -0.170);
-    ctx.stroke();
-
     // Head
-    ctx.fillStyle = reflection ? '#020507' : w.ink;
     ctx.beginPath();
     ctx.arc(0.005, -0.915, 0.072, 0, Math.PI * 2);
     ctx.fill();
@@ -237,12 +233,13 @@
         ctx.stroke();
       }
 
-      // Right coat edge highlight
+      // Coat edge highlight on the trailing side:
+      // dir > 0 (walking right) -> left edge looks like /; dir < 0 -> right edge looks like \
       ctx.strokeStyle = rgba(w.rim, 0.42);
       ctx.lineWidth = 0.012;
       ctx.beginPath();
-      ctx.moveTo(0.145, -0.795);
-      ctx.quadraticCurveTo(0.180, -0.600, 0.225 - sway, -0.210);
+      ctx.moveTo(-0.145, -0.795);
+      ctx.quadraticCurveTo(-0.180, -0.600, -0.225 - sway, -0.205);
       ctx.stroke();
     }
     ctx.restore();
